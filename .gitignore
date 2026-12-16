@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.vercel/
+.env*
+dataset/
+models/
+code/evaluation/
+output.csv
+*.zip
+log.txt
+agent-trace/

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdVerdict · Budget review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);background:#f6f6f0;color:#172f31;font:15px system-ui}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ced4cb}b{font-size:20px;letter-spacing:-.6px}i{background:#184843;color:#d6fa84;border-radius:9px;padding:5px 10px;margin-right:8px}small{font:12px monospace;letter-spacing:1px;text-transform:uppercase}h1{font:normal clamp(38px,6vw,68px) Georgia;margin:38px 0 12px;letter-spacing:-2px}p{color:#55706e;line-height:1.55}section{margin:28px 0;background:#123f3e;color:white;padding:28px;border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}strong{display:block;font-size:clamp(22px,3vw,36px);font-weight:500;margin-top:10px}section div:first-child{color:#d1f58e}#bar{grid-column:1/-1;height:9px;background:#61817e;border-radius:9px;overflow:hidden}#fill{background:#cef493;height:100%}input,button,select{border:1px solid #cfd6cd;border-radius:8px;background:white;color:inherit;padding:12px;font:inherit}button,summary,select{cursor:pointer}button:hover{background:#d5efaf}button:disabled{opacity:.4}input{flex:1;min-width:160px}article{margin:16px 0;border-radius:14px;background:white;padding:0 20px}summary{display:grid;grid-template-columns:1.2fr 1fr 1fr .9fr 18px;gap:10px;align-items:center;padding:17px 0}details+details{border-top:1px solid #e6ebe6}summary:hover{color:#117366}summary:after{content:'+';font-size:20px}details[open] summary:after{content:'−'}em{font-style:normal;color:#247660;background:#edf7ed;padding:6px 10px;border-radius:20px;width:fit-content;font-size:13px}.warn{background:#fff2d4;color:#875815}footer{padding-bottom:36px}summary small{display:block;margin-top:4px;color:#647b77}details p{overflow-wrap:anywhere;max-width:85ch}details div{padding-bottom:16px} @media(max-width:690px){section{grid-template-columns:1fr 1fr;padding:16px}summary{grid-template-columns:1fr 1fr}summary:after{display:none}article{padding:0 10px}small{font-size:10px}}
+</style><style>
+[hidden]{display:none!important}body{width:min(1160px,91%)}button,a,select{transition:background .15s}a{color:inherit;text-decoration:none}header a{font-weight:600}header small{letter-spacing:.6px}
+body:has(#cover:not([hidden])){background:#092e2c;color:#faf9ef}
+#cover{min-height:100vh;display:flex;flex-direction:column}#cover header{border-color:#ffffff30}
+.hero{flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw;padding:60px 0}
+.hero h1{font-size:clamp(60px,7.5vw,108px);letter-spacing:-.055em;line-height:.99;margin:25px 0}
+.hero h1 span{font-style:italic;color:#c9f18a}.hero p{font-size:18px;color:#c2d4cd;max-width:430px}
+.cta{display:inline-flex;gap:35px;padding:18px 24px;border-radius:32px;background:#cef493;color:#123f3e;font-weight:700;margin-top:20px}.cta:hover{background:white}
+.art{position:relative;text-align:center;background:radial-gradient(ellipse,#23645b,transparent 70%)}svg{width:100%;display:block}.art div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}.art strong{font:clamp(44px,6vw,78px) Georgia;margin:0}.art small{color:#c0dad3}
+#cover footer{border-top:1px solid #ffffff35;padding-top:24px;color:#c2d4cd}#cover footer b{color:white}
+.toolbar{margin:18px 0}button.active,#download{background:#164843;color:white}#download:hover{background:#26665c}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;padding:18px 0}form label{font-size:13px;color:#486661}form select,form input{width:100%;min-width:0;margin-top:6px;font-size:14px}
+#plots,#compare{background:white;border-radius:16px;padding:20px;margin-bottom:16px}
+.chart{display:grid;grid-template-columns:minmax(110px,1fr) 3fr auto;gap:14px;align-items:center;margin:14px 0}.track{background:#ebd3ac;height:16px;border-radius:5px;overflow:hidden}.track div{height:100%;background:#207669}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.pair select{width:100%;min-width:0}.pair div{overflow-wrap:anywhere}#compare strong{font-size:23px}
+#results button{margin-bottom:16px}h2{font:30px Georgia;margin:8px 0}button:focus-visible,a:focus-visible{outline:3px solid #e69e4d}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding:36px 0}.art{max-width:330px;width:100%;margin:auto}#cover footer{font-size:13px}.hero h1{font-size:clamp(48px,12vw,74px)}form{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar button{padding:9px}.chart{font-size:12px;grid-template-columns:1fr 1fr auto}#compare{padding:12px}.pair{font-size:13px}header small{font-size:10px}}
+</style>
+<style>
+body:has(#cover:not([hidden])){background:#171f44;color:#f7faff}
+#cover{--jade:#74ffed;--pink:#fe81d1;position:relative;isolation:isolate;min-height:100svh}
+#cover:before,#cover:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+#cover:before{background:radial-gradient(ellipse at 78% 115%,#74ffed 0%,#208b9b 21%,transparent 52%),radial-gradient(ellipse at 0 60%,#27366b,transparent 54%),linear-gradient(160deg,#10152f,#171f44 55%,#122a50)}
+#cover:after{background:radial-gradient(#bbfffb55 .8px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(115deg,transparent 32%,black 85%)}
+#cover header{padding:32px 0;border-color:#ffffff24}
+#cover i{font-style:normal;color:#171f44;background:var(--jade);border-radius:50%}
+#cover #mode{border:1px solid #ffffff35;padding:9px 14px;border-radius:24px;background:#ffffff08;color:#e1e9ff}
+#cover #mode:before{content:'●';color:var(--pink);margin-right:9px}
+#cover .hero{grid-template-columns:1fr 1fr;gap:1vw;padding:42px 0}
+#cover .hero>div:first-child>small{color:var(--jade);letter-spacing:2px;display:flex;align-items:center;gap:12px}
+#cover .hero>div:first-child>small:before{content:'';width:32px;height:1px;background:currentColor}
+#cover h1{font:500 clamp(52px,6.6vw,91px)/1.04 system-ui;letter-spacing:-.073em;margin:24px 0}
+#cover h1 span{font:italic 1.08em Georgia;color:var(--jade);letter-spacing:-.065em}
+#cover p{color:#d0d9ef;font-size:clamp(16px,1.4vw,19px)}
+#cover .cta{background:var(--pink);color:#171f44;align-items:center;padding:10px 11px 10px 25px;box-shadow:0 10px 42px #fe81d134;transition:transform .2s,background .2s}
+#cover .cta span{display:grid;place-items:center;background:#171f44;color:white;width:36px;height:36px;border-radius:50%;font-size:21px}
+#cover .cta:hover{background:#ffb6e4;transform:translateY(-3px)}
+#cover .art{background:radial-gradient(circle,#101634 24%,#171f44cc 38%,#74ffed18 54%,transparent 68%)}
+#cover canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cover svg{position:relative}
+#cover #ring{stroke:var(--jade);filter:drop-shadow(0 0 5px #74ffedaa)}
+#cover .art strong{font:500 clamp(45px,5.9vw,84px) system-ui;letter-spacing:-.075em}
+#cover .art small{color:#b5faf2;letter-spacing:1.6px}
+#cover footer{margin-bottom:26px;padding:24px 32px;border:1px solid #ffffff33;border-radius:22px;background:linear-gradient(105deg,#0c1434cc,#172649ad);backdrop-filter:blur(16px);color:#dbebff}
+#cover footer b{font-size:26px;font-weight:500;margin-right:5px}
+#cover footer>span:last-child{font-size:13px;color:var(--jade)}
+@media(max-width:750px){
+#cover header{padding:21px 0}#cover #mode{font-size:9px;padding:7px 9px}#cover header b{font-size:17px}
+#cover .hero{grid-template-columns:1fr;gap:14px;text-align:center;padding:38px 0 12px}
+#cover .hero>div:first-child>small{justify-content:center;font-size:10px}
+#cover .hero>div:first-child>small:before{display:none}
+#cover h1{font-size:clamp(43px,12.2vw,68px);margin:16px 0}#cover p{margin:0 auto;font-size:15px}
+#cover .art{max-width:365px}#cover .art small{font-size:9px}
+#cover footer{padding:16px 10px;justify-content:space-around;text-align:center;gap:12px;font-size:12px}
+#cover footer b{display:block;font-size:21px}#cover footer>span:last-child{width:100%;border-top:1px solid #ffffff26;padding-top:12px}
+}
+</style><div id="cover">
+<header><b><i>↗</i> AdVerdict</b><small id="mode"></small></header>
+<div class="hero"><div><small>Campaign budget planner</small>
+<h1>Every dollar<br>has a <span>decision.</span></h1>
+<p>See which ads earned the next dollar, which budgets stayed on hold and what to test next.</p>
+<a href="#dashboard" class="cta">Open dashboard <span>→</span></a></div>
+<div class="art"><canvas id="cosmos" width="1320" height="1320" aria-hidden="true"></canvas><svg viewBox="0 0 440 440" aria-hidden="true">
+<g fill="none" transform="rotate(-90 220 220)">
+<circle cx="220" cy="220" r="203" stroke="#74ffed66" stroke-width="7" stroke-dasharray="1 7"/>
+<circle cx="220" cy="220" r="181" stroke="#74ffed55"/>
+<circle cx="220" cy="220" r="156" stroke="#fe81d1" stroke-width="8"/>
+<circle id="ring" cx="220" cy="220" r="156" stroke="#cef493" stroke-width="9" pathLength="100"/>
+<circle cx="220" cy="220" r="122" stroke="#70a995" stroke-dasharray="3 5"/></g></svg>
+<div><strong id="share"></strong><small>Recommended share</small></div></div></div>
+<footer><span><b id="brands"></b> campaigns</span><span><b id="requests"></b> requests</span><span><b id="goals"></b> objectives</span><span>● Recommended &nbsp; <span style="color:#fe81d1">● Held back</span></span></footer></div>
+<script>
+(()=>{
+ const c=document.getElementById('cosmos'),g=c.getContext('2d');
+ g.scale(3,3);g.translate(220,220);
+ let seed=107;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ const aqua='#74ffed',pink='#fe81d1';
+ function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<6400;i++){
+  const t=rand()*Math.PI*2,u=rand()*2-1;
+  const r=(170+7*Math.sin(6*t+u*8)+rand()*8)*Math.sqrt(1-u*u);
+  if(r<97)continue;
+  g.globalAlpha=(r-97)/95*(.15+rand()*.65);
+  dot(r*Math.cos(t),r*Math.sin(t),.18+rand()*.54,i%29? aqua:pink)
+ }
+ for(let j=0;j<3;j++){
+  const angle=[-.48,.59,-1.1][j],col=j===1?pink:aqua;
+  g.save();g.rotate(angle);g.strokeStyle=col;g.lineWidth=.6;g.globalAlpha=.55;
+  g.beginPath();g.ellipse(0,0,212,104,0,0,Math.PI*2);g.stroke();
+  for(let a of [.27+j*.25,3.45+j*.26]){
+   const x=212*Math.cos(a),y=104*Math.sin(a);
+   for(let i=16;i>0;i--){g.globalAlpha=.025;dot(x,y,i,col)}
+   g.globalAlpha=1;dot(x,y,3.2,col);dot(x,y,1.6,'white')
+  }g.restore()
+ }
+})()
+</script><main hidden id="desk">
+<header><a href='#cover'>← AdVerdict home</a><small>Demo / Fictional data</small></header>
+<h1>Where should we spend?</h1>
+<p>Explore 12 fictional requests across 4 example campaigns. No real campaign results are published. Totals combine scenarios and do not represent a shared budget.</p>
+<section><div><small>Recommended</small><strong id="spent"></strong></div><div><small>Held back</small><strong id="hold"></strong></div><div><small>Flagged for review</small><strong id="flags"></strong></div><div id="bar"><div id="fill"></div></div></section>
+<style>
+#insights{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:15px;margin:0 0 28px}
+#insights>div{min-width:0;padding:21px;background:#fff;border:1px solid #e0e6df;border-radius:18px;box-shadow:0 4px 15px #123f3e05}
+#insights h2{font-size:25px;margin:5px 0 15px}
+#insights small{font-size:11px;color:#507269}
+#insights button{border:0;padding:7px 4px;text-align:left;width:100%;font-size:14px;background:transparent}
+#insights button:hover{background:#eef6e6}
+#insights button:disabled{cursor:default}
+#donut{width:126px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:4px auto 12px}
+#donut div{width:72%;height:72%;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}
+#donut b,#reviewPct{font:32px Georgia}
+#mix button,#rank span,#reviewLine{display:flex;gap:8px;align-items:center}
+#mix button:before{content:'';background:var(--color);width:10px;height:10px;border-radius:4px;flex:none}
+#insights output{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#rank span{justify-content:space-between;overflow-wrap:anywhere}
+#rank meter{display:block;width:100%;height:13px;appearance:none;background:#edf1eb;border:none;border-radius:6px;margin-top:5px}
+#rank meter::-webkit-meter-bar{background:#edf1eb;border:0}
+#rank meter::-webkit-meter-optimum-value{background:#318777;border-radius:6px}
+#rank meter::-moz-meter-bar{background:#318777}
+#insights #orderMetric{padding:5px;font-size:13px;max-width:100%}
+#insights>div:last-child{background:#e8f0e0}
+#tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:17px 0}
+#tiles span{aspect-ratio:1.35;border-radius:3px}
+#insights #reviewBtn{background:#133f3d;color:white;text-align:center;padding:11px}
+#insights p{font-size:14px;margin:9px 0 14px}
+#reviewLine{justify-content:space-between}
+#desk section{margin-bottom:15px}
+@media(max-width:970px){#insights{grid-template-columns:1fr 1fr}#insights>div:last-child{grid-column:1/-1}#tiles{grid-template-columns:repeat(20,1fr)}}
+@media(max-width:640px){#insights{grid-template-columns:1fr}#tiles{grid-template-columns:repeat(10,1fr)}}
+</style>
+<style>
+:root{--aqua:#74ffed;--rose:#fe81d1;--night:#171f44;--edge:#41507a;--mist:#c4cdec}
+#cover #mode{background:#fe81d115;border-color:#fe81d169;color:#ffd1ed}
+#cover .hero>div:first-child>small:before{background:var(--rose);box-shadow:0 0 12px #fe81d188}
+#cover .art{background:radial-gradient(circle,#101634 24%,#171f44cc 38%,transparent 65%),radial-gradient(circle at 65% 35%,#fe81d16a,transparent 36%)}
+#cover .art circle:first-child{stroke:#fe81d1aa}
+#cover footer>span:nth-child(2) b{color:#ffafe2}
+#cover h1 span:after{content:'';display:block;height:6px;width:38%;margin:4px 5% -10px auto;background:linear-gradient(90deg,transparent,var(--rose));border-radius:100%;transform:rotate(-2deg)}
+body:has(#desk:not([hidden])){background:#fff;color:#171f44;color-scheme:light}
+#desk{--edge:#dfe4eb;--ink:#171f44;--teal:#00776d;--berry:#a52569;--muted:#536079;background:white;font-variant-numeric:tabular-nums}
+#desk header,#desk details+details{border-color:var(--edge)}
+#desk header a,#desk summary:hover,#desk #spent,#desk .pair strong{color:var(--teal)}
+#desk #hold,#desk #reviewPct,#desk .pair>div:nth-child(2) strong{color:var(--berry)}
+#desk h1,#desk h2,#desk strong,#desk #reviewPct,#desk #volume{font-family:system-ui;letter-spacing:-.035em;font-weight:600}
+#desk h1{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+#desk h2{font-size:21px}
+#desk p,#desk small,#desk label,#desk #count,#desk section div:first-child{color:var(--muted)}
+#desk section,#desk #insights>div,#desk article,#desk #plots,#desk #compare{background:white;color:var(--ink);border:1px solid var(--edge);box-shadow:0 3px 12px #171f4408;border-radius:14px}
+#desk #bar,#desk .track{background:#ef85bc}
+#desk #fill,#desk .track div{background:#16b6a4}
+#desk #rank meter,#desk #donut div{background:white}
+#desk #rank meter::-webkit-meter-bar{background:#edf1f5}
+#desk #rank meter::-webkit-meter-optimum-value{background:#16b6a4}
+#desk #rank meter::-moz-meter-bar{background:#16b6a4}
+#desk :is(input,select,button){background:white;color:var(--ink);border-color:#cbd3df}
+#desk input::placeholder{color:#657189}
+#desk button:hover:not(:disabled),#desk #insights button:hover:not(:disabled){background:#eef7f7;color:var(--teal)}
+#desk button.active,#desk #download{background:var(--ink);color:white;border-color:transparent;font-weight:600}
+#desk #insights #reviewBtn{background:#fff1f7;color:var(--berry);font-weight:600;border:1px solid #f4cce1}
+#desk #download:hover,#desk button.active:hover{background:#273663;color:white}
+#desk #insights #reviewBtn:hover:not(:disabled){background:#ffdfef;color:var(--berry)}
+#desk :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#desk em{background:#e4f8f4;color:#00695e}
+#desk em.warn{background:#fff0f7;color:var(--berry)}
+@media(max-width:750px){#cover h1 span:after{margin-right:17%}#desk .toolbar>div{display:flex;flex-wrap:wrap;gap:5px}}
+</style><div id="insights">
+<div><small>01 / Request mix</small><h2>Campaign objectives</h2><div id="donut"><div><b id="volume"></b><small>Requests</small></div></div><div id="mix"></div></div>
+<div><nav><small>02 / Top campaigns</small><select id="orderMetric" aria-label="Rank campaigns by"><option value="left">Held back</option><option value="spend">Recommended</option><option value="budget">Budget</option></select></nav><h2 id="rankTitle">Largest reserves</h2><div id="rank"></div></div>
+<div><small>03 / Review queue</small><h2>Flagged requests</h2><div id="reviewLine"><b id="reviewPct"></b><span id="reviewCount"></span></div><div id="tiles" aria-hidden="true"></div><p id="hotspot"></p><button id="reviewBtn">View flagged requests →</button></div>
+</div><nav><input id="search" type="search" placeholder="Search brand, case or ad" aria-label="Search">
+<select id="goal" aria-label="Goal"><option value="">All objectives</option></select>
+<select id="status" aria-label="Checks"><option value="">All checks</option><option>Review</option><option>Passed</option></select>
+<button id="download">↓ Export summary</button></nav>
+<nav class="toolbar"><div><button id="list" class="active">Requests</button> <button id="charts">Budget charts</button> <button id="versus">Compare</button></div><button id="reset">Reset filters</button></nav>
+<form id="filters">
+<label>Campaign<select id="brand"><option value="">All campaigns</option></select></label>
+<label>Budget from ($)<input id="low" type="number" min="0" placeholder="0"></label>
+<label>Budget to ($)<input id="high" type="number" min="0" placeholder="Any"></label>
+<label>Funding<select id="fund"><option value="">All plans</option><option>Fully allocated</option><option>Partial hold</option><option>Full hold</option></select></label>
+<label>Evidence<select id="evidence"><option value="">All requests</option><option>Creative</option><option>Experiment</option></select></label>
+<label>Sort by<select id="order"><option>Original order</option><option>Largest budget</option><option>Most held back</option><option>Recommended amount</option><option>Brand A–Z</option></select></label>
+</form>
+<div id="plots" hidden><nav><h2>Allocation breakdown</h2><select id="group" aria-label="Group chart by"><option value="brand">By campaign</option><option value="goal">By objective</option></select></nav><p>Aqua shows recommended spend. Pink shows held funds. Amounts show recommended spend out of total budget.</p><div id="bars"></div></div>
+<div id="compare" hidden><h2>Compare requests</h2><p id="hint"></p><div class="pair"><div><select id="a" aria-label="First request"></select><div id="leftPlan"></div></div><div><select id="b" aria-label="Second request"></select><div id="rightPlan"></div></div></div></div><article id="results"></article>
+<footer><span id="count"></span><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></footer>
+</main><script src="data.js"></script>
+<script>
+const el=id=>document.getElementById(id),money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}), label=v=>v.replaceAll('_',' '),flag=x=>x.status!=='Basic checks passed';
+let page=0,filtered=[];
+for(const g of new Set(cases.map(x=>x.goal)))el('goal').add(new Option(label(g),g));
+el('mode').textContent=el('desk').querySelector('header small').textContent;
+const sum=(arr,f)=>arr.reduce((n,x)=>n+f(x),0),ratio=100*(1-sum(cases,x=>x.left)/sum(cases,x=>x.budget));
+el('share').textContent=ratio.toFixed(1)+'%';el('ring').setAttribute('stroke-dasharray',ratio+' 100');
+el('brands').textContent=new Set(cases.map(x=>x.brand)).size;el('requests').textContent=cases.length;el('goals').textContent=el('goal').options.length-1;
+function route(){el('cover').hidden=location.hash==='#dashboard';el('desk').hidden=!el('cover').hidden;window.scrollTo(0,0)}
+window.onhashchange=route;route();
+for(const name of [...new Set(cases.map(x=>x.brand))].sort())el('brand').add(new Option(name,name));
+const val=k=>el(k).value;
+function extra(x){
+return (!val('brand')||x.brand===val('brand'))&&x.budget>=Number(val('low'))&&(!val('high')||x.budget<=Number(val('high')))&&(!val('fund')||val('fund')===(x.left===0?'Fully allocated':x.left===x.budget?'Full hold':'Partial hold'))&&(!val('evidence')||(val('evidence')==='Creative'?x.creative:x.tests).length)}
+function node(type,text){const n=document.createElement(type);n.textContent=text;return n}
+let view='list';
+function compare(){
+const a=filtered.find(x=>x.id===val('a')),b=filtered.find(x=>x.id===val('b'));
+el('hint').textContent=!a||!b||a===b?'Select two different requests. Widen the filters if needed.':'Difference in recommended spend: '+money(Math.abs(a.budget-a.left-b.budget+b.left));
+for(const [id,x] of [['leftPlan',a],['rightPlan',b]]){
+const box=el(id);box.replaceChildren();if(!x)continue;
+box.append(node('strong',money(x.budget-x.left)),node('p','Recommended of '+money(x.budget)+' · '+money(x.left)+' held'),node('small',label(x.goal)),node('p',x.status),node('p',x.reason));
+for(const t of [...x.creative,...x.tests])box.append(node('p',t))}}
+function panels(){
+el('plots').hidden=view!=='charts';el('compare').hidden=view!=='versus';el('results').hidden=view!=='list';
+for(const k of ['list','charts','versus']){el(k).classList.toggle('active',k===view);el(k).setAttribute('aria-pressed',k===view)}
+el('prev').parentNode.hidden=view!=='list';
+if(view!=='list')el('count').textContent=filtered.length+' matching requests';
+if(view==='charts'){
+const groups=new Map();
+for(const x of filtered){const k=x[val('group')];if(!groups.has(k))groups.set(k,[0,0]);const g=groups.get(k);g[0]+=x.budget;g[1]+=x.left}
+el('bars').replaceChildren();
+for(const [key,[budget,left]] of [...groups].sort((a,b)=>b[1][0]-a[1][0])){
+const row=node('div',''),bar=node('div',''),fill=node('div','');row.className='chart';bar.className='track';fill.style.width=(budget?100*(budget-left)/budget:0)+'%';bar.append(fill);row.append(node('span',label(key)),bar,node('span',money(budget-left)+' / '+money(budget)));el('bars').append(row)}}
+if(view==='versus'){
+for(const id of ['a','b']){const k=el(id),old=k.value;k.replaceChildren();for(const x of filtered)k.add(new Option(x.brand+' · '+x.id,x.id));k.value=filtered.some(x=>x.id===old)?old:(filtered[id==='a'?0:1]?.id||'')}
+if(val('a')===val('b'))el('b').value=filtered.find(x=>x.id!==val('a'))?.id||'';
+compare()}}
+for(const k of ['list','charts','versus'])el(k).onclick=()=>{view=k;render()};
+el('group').onchange=panels;el('a').onchange=el('b').onchange=compare;
+el('filters').onsubmit=e=>e.preventDefault();
+el('filters').oninput=()=>{page=0;render()};
+el('reset').onclick=()=>{el('filters').reset();el('orderMetric').selectedIndex=0;for(const k of ['search','goal','status'])el(k).value='';page=0;render()};
+function drill(id,value){
+ el(id).value=value;page=0;view='list';render();el('results').scrollIntoView({block:'start'})
+}
+function insights(){
+ const n=filtered.length,marked=filtered.filter(flag),k=marked.length;
+ el('volume').textContent=n;el('mix').replaceChildren();el('rank').replaceChildren();
+ const colors=['#16b6a4','#ef85bc','#747ec0'],stops=[];
+ let offset=0;
+ [...el('goal').options].slice(1).forEach((opt,i)=>{
+  const count=filtered.filter(x=>x.goal===opt.value).length;
+  const color=colors[i%3],end=offset+(n?100*count/n:0);
+  if(count)stops.push(color+' '+offset+'% '+end+'%');
+  offset=end;
+  const btn=node('button',label(opt.value));btn.style.setProperty('--color',color);
+  btn.append(node('output',String(count)));btn.disabled=!count;btn.onclick=()=>drill('goal',opt.value);el('mix').append(btn)
+ });
+ el('donut').style.background=n?'conic-gradient('+stops.join(',')+')':'#e8edf3';
+ const metric=val('orderMetric'),groups=new Map();
+ el('rankTitle').textContent={left:'Largest reserves',spend:'Recommended spend',budget:'Largest budgets'}[metric];
+ for(const x of filtered){
+  const r=groups.get(x.brand)||{value:0,flags:0};
+  r.value+=metric==='spend'?x.budget-x.left:x[metric];r.flags+=Number(flag(x));groups.set(x.brand,r)
+ }
+ const ranks=[...groups].sort((a,b)=>b[1].value-a[1].value);
+ for(const [name,r] of ranks.slice(0,5)){
+  const btn=node('button',''),line=node('span',name),bar=node('meter','');
+  line.append(node('output',money(r.value)));bar.max=ranks[0][1].value||1;bar.value=r.value;
+  bar.setAttribute('aria-label',name+' '+metric);btn.append(line,bar);btn.onclick=()=>drill('brand',name);el('rank').append(btn)
+ }
+ if(!n)el('rank').append(node('p','No matching campaigns. Reset filters to see all requests.'));
+ el('reviewPct').textContent=n?Number((100*k/n).toFixed(1))+'%':'—';
+ el('reviewCount').textContent=k+' of '+n;
+ el('tiles').replaceChildren();
+ for(let i=0;i<100;i++){
+  const tile=node('span',''),pct=n?Math.max(0,Math.min(100,100*(100*k/n-i))):0;
+  tile.style.background='linear-gradient(90deg,#ef85bc '+pct+'%,#e8edf3 '+pct+'%)';el('tiles').append(tile)
+ }
+ const top=Math.max(0,...ranks.map(x=>x[1].flags)),leaders=ranks.filter(x=>x[1].flags===top);
+ el('hotspot').textContent=!n?'No matching requests.':!k?'No flags in this selection.':leaders.length===1?leaders[0][0]+' accounts for '+top+' of '+k+' flags.':leaders.length+' campaigns share the most flags ('+top+' each).';
+ el('reviewBtn').disabled=!k;
+}
+el('reviewBtn').onclick=()=>drill('status','Review');
+el('orderMetric').onchange=insights;
+function render(){
+filtered=cases.filter(x=>extra(x)&&(!el('goal').value||x.goal===el('goal').value)&&(!el('status').value||el('status').value===(flag(x)?'Review':'Passed'))&&[x.brand,x.id,...x.plans.map(p=>p.ad_variant_id)].join(' ').toLowerCase().includes(el('search').value.toLowerCase().trim()));
+filtered.sort([()=>0,(a,b)=>b.budget-a.budget,(a,b)=>b.left-a.left,(a,b)=>b.budget-b.left-a.budget+a.left,(a,b)=>a.brand.localeCompare(b.brand)][el('order').selectedIndex]);
+const total=filtered.reduce((a,x)=>a+x.budget,0),held=filtered.reduce((a,x)=>a+x.left,0);
+el('spent').textContent=money(total-held);el('hold').textContent=money(held);el('flags').textContent=filtered.filter(flag).length;el('fill').style.width=(total?100*(1-held/total):0)+'%';
+el('results').replaceChildren();
+for(const x of filtered.slice(page*10,page*10+10)){
+const d=document.createElement('details'),s=document.createElement('summary');
+for(const t of [x.brand,label(x.goal),money(x.budget-x.left)+' of '+money(x.budget),flag(x)?'Review':'Basic checks passed']){
+const a=document.createElement(t==='Review'||t===x.status?'em':'span');a.textContent=t;if(t==='Review')a.className='warn';s.append(a)}
+const id=document.createElement('small');id.textContent=x.id;s.firstChild.append(id);d.append(s);
+for(const t of [...x.plans.map(p=>p.ad_variant_id+' · '+p.scope.scope_id+' → '+money(p.allocation_usd)),money(x.left)+' held back · '+x.status]){
+const row=document.createElement('div');row.textContent=t;d.append(row)}
+for(const [title,body] of [['Decision',x.reason],['Creative evidence',x.creative.join(' ')],['Experiment',x.tests.join(' ')]]){if(body){const label=document.createElement('small'),text=document.createElement('p');label.textContent=title;text.textContent=body;d.append(label,text)}}
+const btn=node('button','Compare this request');btn.onclick=()=>{view='versus';render();el('a').value=x.id;panels();el('compare').scrollIntoView()};d.append(btn);el('results').append(d)}
+el('count').textContent=filtered.length?(page*10+1)+'–'+Math.min(page*10+10,filtered.length)+' of '+filtered.length+' requests':'No matching requests';
+el('prev').disabled=!page;el('next').disabled=page*10+10>=filtered.length;insights();panels()}
+for(const id of ['goal','search','status'])el(id).oninput=()=>{page=0;render()};
+el('prev').onclick=()=>{page--;render()};el('next').onclick=()=>{page++;render()};
+el('download').onclick=()=>{const a=document.createElement('a');a.download='review.csv';a.href=URL.createObjectURL(new Blob([['case_id,budget,recommended,held',...filtered.map(x=>[x.id,x.budget,(x.budget-x.left).toFixed(2),x.left].join(','))].join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render()
+</script></html>
